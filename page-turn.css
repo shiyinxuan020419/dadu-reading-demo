@@ -1,0 +1,76 @@
+[data-page-swipe] { touch-action: pan-y pinch-zoom; }
+[data-page-swipe] :where(.catalog-items, .cb-canvas, .cb-writing) { touch-action: pan-y pinch-zoom; }
+.page-is-dragging { user-select: none; }
+
+@property --curl-angle { syntax: "<angle>"; inherits: false; initial-value: 90deg; }
+@property --curl-stop { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+@property --curl-ribbon { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+
+.page-curl-preview,
+.page-curl-marker {
+  position: fixed;
+  inset: var(--curl-top) auto auto var(--curl-left);
+  width: var(--curl-width);
+  height: var(--curl-height);
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.page-curl-preview,
+::view-transition-new(dadu-fold) {
+  --fold-root: #c7cbb9;
+  --fold-body: #e3e5d8;
+  --fold-ridge: #f0f0e6;
+  --fold-edge: #dce1d2;
+  background: linear-gradient(var(--curl-angle),
+    var(--fold-root) calc(var(--curl-stop) - var(--curl-ribbon)),
+    var(--fold-body) calc(var(--curl-stop) - var(--curl-ribbon) * .66),
+    var(--fold-ridge) calc(var(--curl-stop) - var(--curl-ribbon) * .24),
+    var(--fold-edge) var(--curl-stop));
+  clip-path: polygon(100% 100%, 100% 100%, 100% 100%);
+}
+
+.page-curl-preview[data-dark],
+html[data-page-curl-tone="dark"]::view-transition-new(dadu-fold) {
+  --fold-root: #4d5f53;
+  --fold-body: #81917e;
+  --fold-ridge: #a1ab96;
+  --fold-edge: #879282;
+}
+
+@supports (view-transition-name: dadu-sheet) {
+  html[data-page-turn] #app { view-transition-name: dadu-sheet; }
+  html[data-page-turn] .page-curl-marker { view-transition-name: dadu-fold; }
+  html[data-page-turn]::view-transition { pointer-events: none; }
+  html[data-page-turn]::view-transition-group(root),
+  html[data-page-turn]::view-transition-old(root),
+  html[data-page-turn]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  ::view-transition-group(dadu-sheet),
+  ::view-transition-group(dadu-fold) {
+    /* Keep snapshots available for the matched, 385 ms edge animations. */
+    animation: dadu-curl-hold 400ms linear both;
+  }
+  ::view-transition-group(dadu-sheet) { z-index: 1; }
+  ::view-transition-group(dadu-fold) { z-index: 2; }
+  ::view-transition-image-pair(dadu-sheet) { overflow: clip; }
+  ::view-transition-image-pair(dadu-fold) {
+    overflow: clip;
+    filter: drop-shadow(3px 0 4px #132b2340);
+  }
+  html[data-page-turn="previous"]::view-transition-image-pair(dadu-fold) {
+    filter: drop-shadow(-3px 0 4px #132b2340);
+  }
+  ::view-transition-old(dadu-sheet),
+  ::view-transition-new(dadu-sheet),
+  ::view-transition-old(dadu-fold),
+  ::view-transition-new(dadu-fold) { animation: none; mix-blend-mode: normal; }
+  ::view-transition-new(dadu-sheet) { z-index: 1; }
+  ::view-transition-old(dadu-sheet) { z-index: 2; }
+  ::view-transition-old(dadu-fold) { display: none; }
+}
+
+@keyframes dadu-curl-hold { from, to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-curl-preview { display: none; }
+}

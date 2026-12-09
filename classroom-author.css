@@ -1,0 +1,45 @@
+.au-step-editor {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  min-width: 0;
+  background: #f3f5eb;
+  padding: 10px 14px 14px;
+  font-size: .88rem;
+}
+.au-step-editor:not([open]):is(details) { padding-block: 0; }
+.au-step-editor summary { min-height: 44px; align-content: center; font-weight: 750; }
+.au-step-editor summary small { color: var(--muted); margin-inline-start: .65rem; font-size: .78rem; font-weight: 550; }
+.au-step-editor h2 { margin: 1px 0 9px; font-size: 1rem; }
+.au-step-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.au-step-controls .btn { min-height: 42px; }
+.au-step-notice { font-size: .8rem; color: var(--muted); }
+.au-step-list { display: grid; gap: 9px; list-style: none; margin: 9px 0 0; padding: 0; }
+.au-step-list:empty { margin: 0; }
+.au-step-card { display: grid; gap: 8px; min-width: 0; padding: 10px 12px; background: var(--paper); border: 1px solid var(--border); border-radius: 12px; }
+.au-step-card-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.au-step-card-head strong { color: var(--green); }
+.au-step-order { display: flex; gap: 3px; }
+.au-step-order button { display: grid; place-items: center; inline-size: 44px; min-block-size: 44px; background: transparent; border: 1px solid transparent; border-radius: 8px; }
+.au-step-order button:hover:enabled { background: var(--sage); }
+.au-step-order button:disabled { opacity: .35; }
+.au-step-writing { min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.au-step-field { min-width: 0; display: grid; gap: 4px; color: var(--muted); font-size: .86rem; font-weight: 650; }
+.au-editor .au-step-field input, .au-editor .au-step-field textarea { width: 100%; min-height: 42px; border: 1px solid var(--border); border-radius: 8px; background: #fffdf8; padding: 8px 9px; color: var(--ink); font-weight: 500; }
+.au-editor .au-step-field textarea { resize: vertical; margin: 0; }
+.au-editor .au-culture-fields, .au-editor .au-culture-quiz-fields { min-width: 0; display: grid; align-items: start; gap: 10px; margin: 0; padding: 0; border: 0; }
+.au-culture-intro { min-width: 0; display: grid; align-items: start; gap: 10px; }
+.au-culture-intro.has-image { grid-template-columns: minmax(0, 1fr) minmax(150px, 30%); }
+.au-culture-image { margin: 0; background: var(--sage); border-radius: 10px; overflow: hidden; }
+.au-culture-image img { width: 100%; height: auto; }
+.au-culture-source { display: inline-flex; min-height: 36px; align-items: center; gap: 5px; margin-top: 3px; color: var(--green); font-size: .8rem; }
+.au-culture-source:hover { text-decoration: underline; }
+.au-culture-quiz { display: grid; gap: 10px; padding: 11px 13px; border: 1px solid var(--border); border-radius: 12px; background: #f3f5eb; }
+.au-culture-editor .au-switch { justify-self: start; min-height: 44px; gap: 10px; font-weight: 700; white-space: normal; }
+.au-culture-option { min-width: 0; display: grid; align-items: end; grid-template-columns: auto minmax(0, 1fr); gap: 8px; }
+.au-culture-option > input[type="radio"] { width: 19px; height: 19px; margin: 0 4px 12px; accent-color: var(--green); }
+@media (max-width: 660px) {
+  .au-step-writing { grid-template-columns: 1fr; }
+}
+@media (max-width: 440px) {
+  .au-culture-intro.has-image { grid-template-columns: 1fr; }
+}

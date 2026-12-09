@@ -1,0 +1,55 @@
+// Fixed teaching lines recorded with Doubao TTS 3.0 for the offline classroom sample.
+export const offlineClassroomAudio = new Map([
+  [
+    "先看看这道题。纸船是从哪里开始漂的？留意「从哪里」这几个字。",
+    "media/doubao-class-demo-01.mp3"
+  ],
+  [
+    "在第 1 段找这句话。花园边的小水沟。",
+    "media/doubao-class-demo-02.mp3"
+  ],
+  [
+    "第一段交代水沟的位置，也写了纸船的出发点。完整说一遍：纸船从花园边的小水沟开始漂。",
+    "media/doubao-class-demo-03.mp3"
+  ],
+  [
+    "刚才的第 1 题、第 2 题、第 3 题、第 5 题，都用到了这个办法。比较落叶前后两处水位",
+    "media/doubao-class-demo-04.mp3"
+  ],
+  [
+    "先看落叶前面：水越积越高。",
+    "media/doubao-class-demo-05.mp3"
+  ],
+  [
+    "再看落叶后面：只剩一层浅水。想想，这两处放在一起说明了什么？",
+    "media/doubao-class-demo-06.mp3"
+  ],
+  [
+    "把刚才的线索合起来：水流受阻。「落叶前的水越积越高」和「落叶后只剩一层浅水」写的是落叶两侧的不同景象。",
+    "media/doubao-class-demo-07.mp3"
+  ],
+  [
+    "林溪用一张纸折出了小船。一张纸又是怎么来的呢？我们到安徽泾县，看看传统宣纸是怎么做的。先看图的左下角。那些弯弯的是青檀树的树皮，旁边一捆是稻草。这些材料经过处理，里面的纤维可以用来做纸。",
+    "media/doubao-class-demo-08.mp3"
+  ],
+  [
+    "看中间那张竹帘。工匠把处理过的原料做成纸浆，用竹帘从浆水里捞出薄薄的一层。水从帘缝漏下去，纤维留在帘上，成了一张湿纸。这个动作叫捞纸。湿纸还要经过压水和干燥等工序。",
+    "media/doubao-class-demo-09.mp3"
+  ],
+  [
+    "看右下角，做好的宣纸已经叠起来了，旁边放着毛笔。林溪那张纸可以折船，而这种传统的宣纸，会吸收笔里的墨，常用来写毛笔字和画水墨画。你在哪里见过毛笔字呢？",
+    "media/doubao-class-demo-10.mp3"
+  ],
+  [
+    "从浆水里抬起竹帘后，什么留在帘上形成了湿纸？",
+    "media/doubao-class-demo-11.mp3"
+  ],
+  [
+    "你看懂了捞纸的关键。水漏下去，留在帘上的纤维形成了一张湿纸。",
+    "media/doubao-class-demo-12.mp3"
+  ],
+  [
+    "再看看竹帘上的薄薄一层。水从帘缝漏下去，纤维留在帘上，形成湿纸。",
+    "media/doubao-class-demo-13.mp3"
+  ]
+]);
